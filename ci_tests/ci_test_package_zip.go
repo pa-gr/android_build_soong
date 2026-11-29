@@ -298,8 +298,11 @@ func extendBuilderCommand(ctx android.ModuleContext, m android.ModuleProxy, buil
 			continue
 		}
 
-		f := strings.TrimPrefix(installedFile.String(), productOut+"/")
-		if strings.HasPrefix(f, "out") {
+		// Skip files installed outside PRODUCT_OUT (e.g. host tools). Checking for an "out"
+		// prefix after trimming only works for the default relative OUT_DIR=out; with an
+		// absolute or renamed OUT_DIR the untrimmed path would escape the staging dir.
+		f, underProductOut := strings.CutPrefix(installedFile.String(), productOut+"/")
+		if !underProductOut {
 			continue
 		}
 		if strings.HasPrefix(f, "system/") {
