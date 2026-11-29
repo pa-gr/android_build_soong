@@ -490,7 +490,19 @@ func collectDepsMutator(mctx android.BottomUpMutatorContext) {
 
 	// store the map of module to (required,overrides) even if the module is not in PRODUCT_PACKAGES.
 	// the module might be installed transitively.
-	if isEligibleForFsDeps(mctx) {
+	//
+	// The map is keyed by module name, so the last variant visited wins. Skip the ramdisk,
+	// vendor_ramdisk and recovery variants that cc/image.go marks as platform (PartitionTag
+	// "system"), as above; otherwise e.g. the recovery variant of a `vendor: true,
+	// recovery_available: true` module that is overridden gets recorded as a "system"
+	// overridden dep, and the generated system image then depends on a core variant that
+	// does not exist.
+	falsePositiveSystemVariant := m.PartitionTag(mctx.DeviceConfig()) == "system" && android.InList(m.ImageVariation().Variation, []string{
+		android.RamdiskVariation,
+		android.VendorRamdiskVariation,
+		android.RecoveryVariation,
+	})
+	if isEligibleForFsDeps(mctx) && !falsePositiveSystemVariant {
 		var ccAndRustSharedLibs []string
 		if rustModule, ok := m.(*rust.Module); ok {
 			if !rustModule.StdLinkageIsRlibLinkage(mctx.Device()) {
