@@ -31,6 +31,10 @@ var archVariants = map[ArchType][]string{
 		"armv9-2a",
 		"armv9-3a",
 		"armv9-4a",
+		"armv9-a-nosve",
+		"armv9-2a-nosve",
+		"armv9-3a-nosve",
+		"armv9-4a-nosve",
 	},
 	X86: {
 		"alderlake",
@@ -131,6 +135,7 @@ var archFeatures = map[ArchType][]string{
 	Arm64: {
 		"branchprot",
 		"dotprod",
+		"nosve",
 	},
 	X86: {
 		"ssse3",
@@ -195,6 +200,26 @@ var androidArchFeatureMap = map[ArchType]map[string][]string{
 		"armv9-4a": {
 			"branchprot",
 			"dotprod",
+		},
+		"armv9-a-nosve": {
+			"branchprot",
+			"dotprod",
+			"nosve",
+		},
+		"armv9-2a-nosve": {
+			"branchprot",
+			"dotprod",
+			"nosve",
+		},
+		"armv9-3a-nosve": {
+			"branchprot",
+			"dotprod",
+			"nosve",
+		},
+		"armv9-4a-nosve": {
+			"branchprot",
+			"dotprod",
+			"nosve",
 		},
 	},
 	X86: {

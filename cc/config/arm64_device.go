@@ -44,6 +44,10 @@ var (
 		"armv9-2a":           {"-march=armv9.2-a+crypto"},
 		"armv9-3a":           {"-march=armv9.3-a+crypto"},
 		"armv9-4a":           {"-march=armv9.4-a+crypto"},
+		"armv9-a-nosve":  {"-march=armv9-a+crypto+nosve"},
+		"armv9-2a-nosve": {"-march=armv9.2-a+crypto+nosve"},
+		"armv9-3a-nosve": {"-march=armv9.3-a+crypto+nosve"},
+		"armv9-4a-nosve": {"-march=armv9.4-a+crypto+nosve"},
 	}
 
 	arm64ArchFeatureCflags = map[string][]string{

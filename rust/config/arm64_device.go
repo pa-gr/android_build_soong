@@ -93,6 +93,25 @@ var (
 			armv85aFeatures,
 			armv87aFeatures,
 		},
+		"armv9-a-nosve": {
+			armv82aFeatures,
+			armv85aFeatures,
+		},
+		"armv9-2a-nosve": {
+			armv82aFeatures,
+			armv85aFeatures,
+			armv87aFeatures,
+		},
+		"armv9-3a-nosve": {
+			armv82aFeatures,
+			armv85aFeatures,
+			armv87aFeatures,
+		},
+		"armv9-4a-nosve": {
+			armv82aFeatures,
+			armv85aFeatures,
+			armv87aFeatures,
+		},
 	}
 )
 
